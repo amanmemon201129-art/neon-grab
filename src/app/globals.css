@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* ============================================================
+   BASE / RESET
+   ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body { height: 100%; overflow: hidden; }
@@ -31,3 +34,279 @@ button:hover {
   box-shadow: 0 0 32px rgba(34, 211, 238, 0.7);
 }
 button:active { transform: translateY(0) scale(0.98); }
+
+/* ============================================================
+   APP LAYOUT
+   ============================================================ */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 12px;
+  gap: 10px;
+}
+
+/* --- HUD ---------------------------------------------------- */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #0f1626;
+  border: 1px solid #1e2a44;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.35));
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #131c30;
+  border: 1px solid #1e2a44;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.chip-label {
+  color: #8b9bb4;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.chip-value {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+#score { color: #facc15; }
+#timer { color: #22d3ee; }
+#fingers { color: #f472b6; }
+
+.chip.mode-0 .chip-value { color: #e2e8f0; }
+.chip.mode-1 .chip-value { color: #22d3ee; }
+.chip.mode-2 .chip-value { color: #facc15; }
+.chip.mode-3 .chip-value { color: #fb923c; }
+.chip.mode-4 .chip-value { color: #a78bfa; }
+.chip.mode-5 .chip-value { color: #4ade80; }
+
+.status.ok    { color: #4ade80; border-color: rgba(74,222,128,0.4); }
+.status.warn  { color: #facc15; border-color: rgba(250,204,21,0.4); }
+.status.info  { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+
+/* webcam preview */
+.cam-preview {
+  position: relative;
+  width: 110px;
+  height: 82px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1e2a44;
+  background: #000;
+}
+.cam-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.cam-tag {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  font-size: 0.6rem;
+  color: #9be7f7;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+
+/* --- GAME AREA ---------------------------------------------- */
+#game-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #1e2a44;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6), 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+#game-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(2, 6, 18, 0.55) 100%);
+}
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --- FOOTER HELP BAR ---------------------------------------- */
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+  padding: 8px 12px;
+  background: #0f1626;
+  border: 1px solid #1e2a44;
+  border-radius: 16px;
+  font-size: 0.82rem;
+  color: #8b9bb4;
+}
+.help b { color: #e2e8f0; }
+
+/* ============================================================
+   FULL-SCREEN PANELS (start / game over)
+   ============================================================ */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 30%, #0d1830 0%, #070b16 70%);
+}
+
+.card {
+  max-width: 640px;
+  width: 100%;
+  background: rgba(15, 22, 38, 0.92);
+  border: 1px solid #1e2a44;
+  border-radius: 22px;
+  padding: 34px 30px;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(34, 211, 238, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.card h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  letter-spacing: 6px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #22d3ee, #f472b6, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.5));
+  margin-bottom: 6px;
+}
+.card .subtitle { color: #8b9bb4; margin-bottom: 22px; }
+
+.how-to {
+  text-align: left;
+  background: #131c30;
+  border: 1px solid #1e2a44;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+.how-to h3 {
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  color: #22d3ee;
+  margin-bottom: 10px;
+}
+.how-to li {
+  list-style: none;
+  padding: 5px 0 5px 24px;
+  position: relative;
+  color: #c7d2e8;
+  font-size: 0.92rem;
+}
+.how-to li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+}
+
+.mode-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.mode-legend .m {
+  font-size: 0.78rem;
+  padding: 8px 6px;
+  background: #131c30;
+  border: 1px solid #1e2a44;
+  border-radius: 10px;
+  color: #8b9bb4;
+}
+.mode-legend .m b { display: block; font-size: 0.82rem; color: #e2e8f0; }
+
+.big-score {
+  font-size: clamp(2.6rem, 10vw, 4rem);
+  font-weight: 800;
+  color: #facc15;
+  text-shadow: 0 0 26px rgba(250, 204, 21, 0.6);
+  margin: 8px 0 20px;
+}
+.screen .hint { color: #8b9bb4; font-size: 0.8rem; margin-top: 14px; }
+
+/* --- TOAST ------------------------------------------------ */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 80;
+  background: #131c30;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #ffd9d9;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  max-width: 92vw;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  animation: toastIn 0.3s ease;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(14px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* --- RESPONSIVE ------------------------------------------- */
+@media (max-width: 640px) {
+  .hud { justify-content: center; }
+  .logo { width: 100%; text-align: center; }
+  .help { font-size: 0.74rem; }
+  .card { padding: 24px 18px; }
+}
